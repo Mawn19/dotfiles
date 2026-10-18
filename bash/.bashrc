@@ -43,6 +43,8 @@ alias wg1='sudo wg-quick up wg0'
 alias wg0='sudo wg-quick down wg0'
 #alias yay='yay -Syu'				#
 
+alias roo='./CANgaroo/bin/cangaroo'
+
 alias clr='clear'
 
 alias ls='ls --color=auto -F'
@@ -109,8 +111,9 @@ eval "$(starship init bash)"
 # ---------------------------------------------------------
 [ -f ~/.bashrc.local ] && source ~/.bashrc.local
 
-#source oss-suite so the tools like yosys are available
+#source some services
 source ~/Projects/ossWS/oss-cad-suite/environment
+#source /opt/esp-idf/export.sh
 
 # Created by `pipx` on 2026-04-13 18:51:05
 export PATH="$PATH:/home/mawn/.local/bin"
