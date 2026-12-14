@@ -112,7 +112,8 @@ eval "$(starship init bash)"
 [ -f ~/.bashrc.local ] && source ~/.bashrc.local
 
 #source some services
-source ~/Projects/ossWS/oss-cad-suite/environment
+#wqsource ~/Projects/ossWS/oss-cad-suite/environment
+export PATH="/usr/bin:$PATH"
 #source /opt/esp-idf/export.sh
 
 # Created by `pipx` on 2026-04-13 18:51:05
