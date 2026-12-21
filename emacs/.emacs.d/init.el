@@ -25,6 +25,9 @@
 ;                    :background "#303030"
 ;                    :foreground nil)
 
+; Follow symlink automatically
+(setq vc-follow-symlinks t)
+
 ;------Package Management-----
 (require 'package)
 
