@@ -76,8 +76,13 @@ alias dot='cd ~/dotfiles'
 #alias proj='cd ~/projects'
 #alias fpga='cd ~/projects/fpga'
 #alias embedded='cd ~/projects/embedded'
-
 alias veri='code ~/Projects/GitWSinEOS/Verilog_in_VSCode'
+
+# Doom Emacs
+alias doomemacs='emacs --init-directory ~/.config/emacs'
+
+# Vanilla Emacs
+alias emacs-vanilla='emacs --init-directory ~/.emacs.d'
 
 # ---------------------------------------------------------
 # 6. Git Productivity
@@ -118,3 +123,6 @@ export PATH="/usr/bin:$PATH"
 
 # Created by `pipx` on 2026-04-13 18:51:05
 export PATH="$PATH:/home/mawn/.local/bin"
+
+# Doom Emacs
+export PATH="$HOME/.config/emacs/bin:$PATH"

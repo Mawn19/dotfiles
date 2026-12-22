@@ -43,39 +43,6 @@
 
 ;; (global-set-key (kbd "<f5>") #'my/toggle-theme)
 
-;; --------------------
-;; Theme selection between base16 and catppuccin
-
-(use-package base16-theme
-  :ensure t
-  :demand t)
-
-(use-package catppuccin-theme
-  :ensure t
-  :demand t)
-
-(defvar my/dark-theme 'base16-atelier-savanna)
-(defvar my/light-theme 'catppuccin)
-
-;; Set Catppuccin flavour
-(setq catppuccin-flavor 'latte)
-
-;; Load Base16 at startup
-(load-theme my/dark-theme t)
-
-;; Toggle dark/light
-(defun my/toggle-theme ()
-  "Toggle between Base16 Savanna and Catppuccin Latte."
-  (interactive)
-  (if (memq my/dark-theme custom-enabled-themes)
-      (progn
-        (mapc #'disable-theme custom-enabled-themes)
-        (load-theme my/light-theme t))
-    (progn
-      (mapc #'disable-theme custom-enabled-themes)
-      (load-theme my/dark-theme t))))
-
-(global-set-key (kbd "<f5>") #'my/toggle-theme)
 
 ;; --------------------
 ;; Set default font size to 15 pt
@@ -144,6 +111,40 @@
   :config
   (window-numbering-mode 1))
 ;;; --------------------------------
+
+;; --------------------
+;; Theme selection between base16 and catppuccin
+
+(use-package base16-theme
+  :ensure t
+  :demand t)
+
+(use-package catppuccin-theme
+  :ensure t
+  :demand t)
+
+(defvar my/dark-theme 'base16-atelier-savanna)
+(defvar my/light-theme 'catppuccin)
+
+;; Set Catppuccin flavour
+(setq catppuccin-flavor 'latte)
+
+;; Load Base16 at startup
+(load-theme my/dark-theme t)
+
+;; Toggle dark/light
+(defun my/toggle-theme ()
+  "Toggle between Base16 Savanna and Catppuccin Latte."
+  (interactive)
+  (if (memq my/dark-theme custom-enabled-themes)
+      (progn
+        (mapc #'disable-theme custom-enabled-themes)
+        (load-theme my/light-theme t))
+    (progn
+      (mapc #'disable-theme custom-enabled-themes)
+      (load-theme my/dark-theme t))))
+
+(global-set-key (kbd "<f5>") #'my/toggle-theme)
 
 
 ;; set "gnu" style indenting for c
