@@ -48,8 +48,8 @@ alias roo='./CANgaroo/bin/cangaroo'
 alias clr='clear'
 
 alias ls='ls --color=auto -F'
-alias ll='ls -la' #-lah
-alias la='ls -A'
+alias ll='ls -l'
+alias la='ls -la'
 alias l='ls -CF'
 #alias ld='ll -d .[^.]* ..?*' # executed with error! to be fixed
 alias grep='grep --color=auto'
@@ -80,7 +80,6 @@ alias veri='code ~/Projects/GitWSinEOS/Verilog_in_VSCode'
 
 # Doom Emacs
 alias doomemacs='emacs --init-directory ~/.config/emacs'
-
 # Vanilla Emacs
 alias emacs-vanilla='emacs --init-directory ~/.emacs.d'
 
