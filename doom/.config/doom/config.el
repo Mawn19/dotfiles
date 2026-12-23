@@ -21,8 +21,9 @@
 ;; See 'C-h v doom-font' for documentation and more examples of what they
 ;; accept. For example:
 ;;
-;;(setq doom-font (font-spec :family "Fira Code" :size 12 :weight 'semi-light)
-;;      doom-variable-pitch-font (font-spec :family "Fira Sans" :size 13))
+(setq doom-font (font-spec :family "Hack" :size 20 :weight 'semi-light)
+      doom-variable-pitch-font (font-spec :family "Hack" :size 22)
+      doom-big-font (font-spec :family "Hack" :size 24 :weight 'normal))
 ;;
 ;; If you or Emacs can't find your font, use 'M-x describe-font' to look them
 ;; up, `M-x eval-region' to execute elisp code, and 'M-x doom/reload-font' to
@@ -32,11 +33,11 @@
 ;; There are two ways to load a theme. Both assume the theme is installed and
 ;; available. You can either set `doom-theme' or manually load a theme with the
 ;; `load-theme' function. This is the default:
-(setq doom-theme 'doom-one)
+;;(setq doom-theme 'doom-one)
 ;; Specify both a dark and light theme, like so and Doom will choose which one
 ;; to load based on your system light/dark setting:
 ;;
-;;   (setq doom-theme '(doom-one   . doom-one-light))   ; (DARK . LIGHT)
+   (setq doom-theme '(doom-one   . doom-one-light))   ; (DARK . LIGHT)
 ;;
 ;; If you want more pro-active theme switching based on OS light/dark mode, look
 ;; up the `auto-dark' package.
@@ -80,3 +81,28 @@
 ;;
 ;; You can also try 'gd' (or 'C-c c d') to jump to their definition and see how
 ;; they are implemented.
+
+;; Start Emacs maximized
+(add-to-list 'default-frame-alist '(fullscreen . maximized))
+
+; Split windows with scratch (empty buffer)
+(defun my/split-window-below-scratch ()
+  "Split below and display the scratch buffer."
+  (interactive)
+  (split-window-below)
+  (other-window 1)
+  (switch-to-buffer "*scratch*"))
+
+(defun my/split-window-right-scratch ()
+  "Split right and display the scratch buffer."
+  (interactive)
+  (split-window-right)
+  (other-window 1)
+  (switch-to-buffer "*scratch*"))
+
+(global-set-key (kbd "C-x 2") #'my/split-window-below-scratch)
+(global-set-key (kbd "C-x 3") #'my/split-window-right-scratch)
+;;; ------ Window Management ------
+;; (use-package window-numbering
+;;   :config
+;;   (window-numbering-mode 1))
