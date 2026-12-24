@@ -97,6 +97,25 @@ alias gb='git branch'
 alias lg='git log --oneline --graph --all'
 alias gcm='git commit -m'
 
+#---------------------------------------------------------
+# Bash completion
+if [[ -r /usr/share/bash-completion/bash_completion ]]; then
+    source /usr/share/bash-completion/bash_completion
+fi
+
+# FZF integration
+if command -v fzf &>/dev/null; then
+    eval "$(fzf --bash)"
+fi
+
+# FZF appearance
+export FZF_DEFAULT_OPTS="
+--height 40%
+--layout=reverse
+--border
+--info=inline
+"
+
 # ---------------------------------------------------------
 # 7. Development Helpers
 # ---------------------------------------------------------
