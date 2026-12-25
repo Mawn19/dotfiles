@@ -5,7 +5,18 @@
 	defaultBranch = main
 [core]
 	editor = code --wait
-	pager = less -FRX
+	pager = delta
 	autocrlf = input
 [color]
 	ui = auto
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	navigate = true
+	line-numbers = true
+	side-by-side = false
+	dark = true
+	syntax-theme = Catppuccin Mocha
+	features = decorations
+[merge]
+	conflictStyle = zdiff3

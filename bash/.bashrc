@@ -76,7 +76,7 @@ alias dot='cd ~/dotfiles'
 #alias proj='cd ~/projects'
 #alias fpga='cd ~/projects/fpga'
 #alias embedded='cd ~/projects/embedded'
-alias veri='code ~/Projects/GitWSinEOS/Verilog_in_VSCode'
+#alias veri='code ~/Projects/GitWSinEOS/Verilog_in_VSCode'
 
 # Doom Emacs
 alias doomemacs='emacs --init-directory ~/.config/emacs'
@@ -115,6 +115,30 @@ export FZF_DEFAULT_OPTS="
 --border
 --info=inline
 "
+
+# ==========================================
+# Aliases - bat
+# ==========================================
+
+if command -v bat &>/dev/null; then
+    alias catp='bat --paging=never'
+fi
+
+# ==========================================
+# Add git-delta
+# ==========================================
+git config --global core.pager delta
+
+git config --global interactive.diffFilter "delta --color-only"
+git config --global delta.navigate true
+git config --global delta.line-numbers true
+git config --global delta.side-by-side false
+git config --global merge.conflictStyle zdiff3
+
+git config --global delta.dark true
+git config --global delta.syntax-theme "Catppuccin Mocha"
+git config --global delta.features "decorations"
+
 
 # ---------------------------------------------------------
 # 7. Development Helpers
