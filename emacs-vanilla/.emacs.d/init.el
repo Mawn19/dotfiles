@@ -3,8 +3,17 @@
 ;; Stops startup message
 (setq inhibit-splash-screen t)
 
+;; Put the cursor in the scratch buffer at startup
+;; -- this still does not work!
+;; -- At startup the cursor is within treemacs!
+;; Notice: fix this.
+(setq initial-buffer-choice "*scratch*")
+
 ;; maximize Screen on startup
 (add-hook 'window-setup-hook' toggle-frame-maximized t)
+
+;;; Minibuffer options
+(setq default-directory "~/")
 
 ;; Disable/enable  menu, toolbar, scrollbar on startup
 (menu-bar-mode -1)
@@ -20,37 +29,13 @@
 
 ; Follow symlink automatically
 (setq vc-follow-symlinks t)
-	
-;; --------------------
-;; Catppuccin Theme only
 
-;; (use-package catppuccin-theme
-;;   :ensure t
-;;   :demand t
-;;   :config
-;;   (setq catppuccin-flavor 'frappe)
-;;   (load-theme 'catppuccin t))
-
-;; ;; Toggle between Frappé and Latte
-;; (defun my/toggle-theme ()
-;;   "Toggle between Catppuccin Frappé and Latte."
-;;   (interactive)
-;;   (setq catppuccin-flavor
-;;         (if (eq catppuccin-flavor 'frappe)
-;;             'latte
-;;           'frappe))
-;;   (catppuccin-reload))
-
-;; (global-set-key (kbd "<f5>") #'my/toggle-theme)
-
+;Automatic line wrapping
+(global-visual-line-mode 1)
 
 ;; --------------------
-;; Set default font size to 15 pt
-(set-face-attribute 'default nil :height 140) ; Emacs uses 1/10 of a point
-;; Set active line colored (orange)
-;; (set-face-attribute 'hl-line nil
-;;                    :background "#805040"
-;;                    :foreground nil)
+;; Set default font size
+(set-face-attribute 'default nil :height 130) ; Emacs uses 1/10 of a point
 
 ; Split windows with scratch (empty buffer)
 (defun my/split-window-below-scratch ()
@@ -96,8 +81,10 @@
 ;;; ------ Completion ------
 
 (use-package vertico
+  :ensure t
   :init
-  (vertico-mode 1))
+  (vertico-mode 1)
+  (vertico-reverse-mode 1))
 
 (use-package marginalia
   :init
@@ -106,13 +93,56 @@
 ;;; ------ Git ------
 (use-package magit)
 
-;;; ------ Window Management ------
+;;;------ Window Management ------
 (use-package window-numbering
   :config
   (window-numbering-mode 1))
-;;; --------------------------------
+;;;-------------------------------
 
-;; --------------------
+;;; Orderless
+(unless (package-installed-p 'orderless)
+  (package-refresh-contents)
+  (package-install 'orderless))
+
+;; -----------------------------------------
+;; Orderless
+;; -----------------------------------------
+
+(require 'orderless)
+
+(setq completion-styles '(orderless basic)
+      completion-category-defaults nil
+      completion-category-overrides
+      '((file (styles basic partial-completion))))
+
+;; -----------------------------------------
+;; Treemacs
+;; ----------------------------------------
+(use-package treemacs
+  :ensure t
+  :defer t
+  :bind
+  (("C-c t" . treemacs)
+   ("C-c T" . treemacs-select-window))
+  :config
+  (setq treemacs-width 30
+        treemacs-is-never-other-window t))
+
+;; Treemacs configuration
+(require 'treemacs)
+
+(setq treemacs-width 30
+      treemacs-is-never-other-window t)
+
+;; Keybindings
+(global-set-key (kbd "C-c t") #'treemacs)
+(global-set-key (kbd "C-c T") #'treemacs-select-window)
+
+;; Show Treemacs at startup
+(add-hook 'emacs-startup-hook
+          #'treemacs)
+;; -----------------------------------------
+
 ;; Theme selection between base16 and catppuccin
 
 (use-package base16-theme
@@ -146,10 +176,72 @@
 
 (global-set-key (kbd "<f5>") #'my/toggle-theme)
 
+;; -----------------------------------------
+;; C / C++ Development
+;; -----------------------------------------
 
-;; set "gnu" style indenting for c
-;(setq c-default-style "linux"
-;      c-basic-offset 4)
+;; C and C++ indentation
+(setq-default c-basic-offset 4)
+(setq-default indent-tabs-mode nil)
+
+;; Use GNU Arm compiler through the build system.
+(setq c-default-style "linux")
+
+;; Enable electric indentation
+(add-hook 'c-mode-hook #'electric-indent-local-mode)
+(add-hook 'c++-mode-hook #'electric-indent-local-mode)
+
+;; Line numbers for programming
+(add-hook 'prog-mode-hook #'display-line-numbers-mode)
+
+;; Highlight current line
+(add-hook 'prog-mode-hook #'hl-line-mode)
+
+;; -----------------------------------------
+;; Eglot / Clangd
+;; -----------------------------------------
+
+(use-package eglot
+  :ensure nil
+  :hook ((c-mode . eglot-ensure)
+         (c++-mode . eglot-ensure))
+  :config
+  (add-to-list 'eglot-server-programs
+               '((c-mode c++-mode)
+                 . ("clangd"
+                    "--background-index"
+                    "--clang-tidy"
+                    "--completion-style=detailed")))
+
+  (setq eglot-autoshutdown t)
+  (setq eglot-events-buffer-size 0))
+
+;; -----------------------------------------
+;;  Corfu
+;; -----------------------------------------
+(use-package corfu
+  :ensure t
+  :init
+  (global-corfu-mode 1)
+  :custom
+  (corfu-auto t)
+  (corfu-auto-delay 0.2)
+  (corfu-auto-prefix 1)
+  (corfu-cycle t)
+  :config
+  (corfu-popupinfo-mode 1))
+
+;; -----------------------------------------
+;;  Eshell configuration
+;; -----------------------------------------
+(defun my/open-eshell ()
+  "Open Eshell in the Projects directory."
+  (interactive)
+  (let ((default-directory "~/Projects/"))
+    (eshell t)))
+
+(global-set-key (kbd "C-c e") #'my/open-eshell)
+;; -----------------------------------------
 
 
 (custom-set-variables
@@ -158,8 +250,8 @@
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  '(package-selected-packages
-   '(base16-theme catppuccin-theme magit marginalia vertico
-		  window-numbering)))
+   '(base16-theme catppuccin-theme corfu magit marginalia orderless
+                  treemacs vertico window-numbering winum)))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
